@@ -43,12 +43,12 @@ function LightingView() {
   };
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-6 ">
+    <div className="flex flex-col gap-4 px-4 pb-6 pt-5">
       {/* Master */}
       <div
-        className="rounded-3xl p-4 flex flex-row items-center justify-between relative overflow-hidden bg-gradient-to-br from-lol-blue to-lol-darkblue border border-solid border-lol-pink/20"
+        className="rounded-3xl mx-2 p-4 flex flex-row items-center justify-between relative overflow-hidden bg-gradient-to-br from-lol-blue to-lol-darkblue border border-solid border-[#ff674c]/20"
         style={{
-          boxShadow: poolParty ? "0 0 28px 0 rgba(255,62,181,0.2)" : "none",
+          boxShadow: poolParty ? "0 0 28px 0 #ff674c60" : "none",
         }}
       >
         {poolParty && (
@@ -81,7 +81,7 @@ function LightingView() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-6 px-3 py-2">
         {rooms.map((room) => (
           <RoomComponent
             key={room.id + room.floor}

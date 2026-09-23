@@ -12,7 +12,7 @@ function RoomComponent({
       style={{
         borderColor: room.on ? `${room.color}/40` : undefined,
         boxShadow: room.on
-          ? `0 0 24px 0px ${room.color}30, inset 0 1px 0 rgba(255,255,255,0.06)`
+          ? `0 0 24px 10px ${room.color}30, inset 0 1px 20px ${room.color}30`
           : "none",
       }}
     >
