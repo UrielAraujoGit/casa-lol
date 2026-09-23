@@ -1,12 +1,12 @@
 import { useContext, useState } from "react";
+import { setApiRgb, setApiRoom } from "../../api/api.service";
+import LightingContext from "../../providers/lighting.context";
+import PoolPartyContext from "../../providers/pool-party.context";
 import GlamToggleComponent from "../glam-toggle";
 import RoomComponent, { type RoomType } from "./room";
-import { HOUSE_ROOMS } from "../constants/house-rooms";
-import { setApiRgb, setApiRoom } from "../../api/api.service";
-import PoolPartyContext from "../../providers/pool-party.context";
 
 function LightingView() {
-  const [rooms, setRooms] = useState<RoomType[]>(HOUSE_ROOMS);
+  const { rooms, setRooms } = useContext(LightingContext);
   const [disabledPoolParty, setDisabledPoolParty] = useState(false);
   const { poolParty: poolParty, setPoolParty: setPoolParty } =
     useContext(PoolPartyContext);
@@ -64,7 +64,11 @@ function LightingView() {
             Modo Pool Party ✦
           </p>
           <p
-            className={`text-base font-semibold ${poolParty ? "bg-gradient-to-r from-lol-pink to-lol-purple bg-clip-text text-transparent" : "text-white/30"}`}
+            className={`text-base font-semibold ${
+              poolParty
+                ? "bg-gradient-to-r from-lol-pink to-lol-purple bg-clip-text text-transparent"
+                : "text-white/30"
+            }`}
             style={{
               fontFamily: "'Fredoka', sans-serif",
             }}
