@@ -17,14 +17,20 @@ function App() {
   const [tab, setTab] = useState<TabOptionType>("lighting");
   const [rooms, setRooms] = useState<RoomType[]>(HOUSE_ROOMS);
   const [floor, setFloor] = useState(0);
-  const [poolParty, setPoolparty] = useState(Boolean);
+  const [poolParty, setPoolparty] = useState(false);
+  const [poolPartyRandomColors, setPoolPartyRandomColors] = useState(false);
 
   return (
     <TabContext.Provider value={{ tab, setTab }}>
       <LightingContext.Provider value={{ rooms, setRooms }}>
         <FloorContext.Provider value={{ floor, setFloor }}>
           <PoolPartyContext.Provider
-            value={{ poolParty: poolParty, setPoolParty: setPoolparty }}
+            value={{
+              poolParty: poolParty,
+              setPoolParty: setPoolparty,
+              poolPartyRandomColors,
+              setPoolPartyRandomColors,
+            }}
           >
             <GradientBackgroundComponent>
               <div className="h-screen flex flex-col shrink-0 p-4 min-w-full font-fredoka">

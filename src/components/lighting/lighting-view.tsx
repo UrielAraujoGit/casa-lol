@@ -8,8 +8,12 @@ import RoomComponent, { type RoomType } from "./room";
 function LightingView() {
   const { rooms, setRooms } = useContext(LightingContext);
   const [disabledPoolParty, setDisabledPoolParty] = useState(false);
-  const { poolParty: poolParty, setPoolParty: setPoolParty } =
-    useContext(PoolPartyContext);
+  const {
+    poolParty: poolParty,
+    setPoolParty,
+    poolPartyRandomColors,
+    setPoolPartyRandomColors,
+  } = useContext(PoolPartyContext);
 
   const handleChangeRoom = async (key: string, room: RoomType) => {
     try {
@@ -28,11 +32,17 @@ function LightingView() {
 
   const togglePoolParty = async () => {
     setDisabledPoolParty(true);
+
     try {
-      const response = await setApiRgb(!poolParty);
+      const activateRandomColors = poolParty && !poolPartyRandomColors;
+      const response = await setApiRgb(
+        activateRandomColors || !poolParty,
+        activateRandomColors,
+      );
       if (response.status === 200) {
-        setPoolParty(!poolParty);
+        setPoolParty(activateRandomColors || !poolParty);
         setDisabledPoolParty(false);
+        setPoolPartyRandomColors(activateRandomColors);
       } else {
         throw new Error("status is not 200!");
       }
@@ -78,6 +88,7 @@ function LightingView() {
         </div>
         <GlamToggleComponent
           on={poolParty}
+          random={poolPartyRandomColors}
           color="#FF3EB5"
           onToggle={() => togglePoolParty()}
           disabled={disabledPoolParty}
